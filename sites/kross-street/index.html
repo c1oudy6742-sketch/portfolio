@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KROSS STREET — кроссовки и стритвир в Астане</title>
+<meta name="description" content="Мультибрендовый магазин кроссовок и уличной одежды в Астане. Пр. Туран, 41а. Наличие размеров, примерка, доставка по городу.">
+<meta name="theme-color" content="#0D0D0F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!--TAILWIND-->
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{ink:'#0D0D0F',ink2:'#17171B',paper:'#F5F5F7',lime:'#C8FF00',brand:'#E3262E'},fontFamily:{display:['Unbounded','sans-serif'],sans:['Onest','system-ui','sans-serif']}}}}
+</script>
+<!--/TAILWIND-->
+<style>
+:root{--lime:#C8FF00;--ink:#0D0D0F;--brand:#E3262E}
+html{scroll-behavior:smooth;scroll-padding-top:104px;-webkit-text-size-adjust:100%}
+body{background:#0D0D0F;color:#fff;font-family:Onest,system-ui,sans-serif;font-size:16px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-kerning:normal;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+.font-display{font-family:Unbounded,sans-serif;letter-spacing:-.025em;font-feature-settings:"kern" 1}
+h1.font-display,h2.font-display{line-height:1.04}
+.num{font-variant-numeric:tabular-nums}
+.grain::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media (max-width:639px){.grain::before{display:none}}
+.neon{color:#ff6b75;text-shadow:0 0 2px #ff3b48,0 0 10px rgba(255,59,72,.9),0 0 26px rgba(255,40,60,.6)}
+.lime-glow{box-shadow:0 0 0 1px rgba(200,255,0,.35),0 18px 50px -14px rgba(200,255,0,.4)}
+.btn-lime{background:var(--lime);color:#0D0D0F;transition:transform .25s,box-shadow .25s}
+@media (hover:hover){.btn-lime:hover{transform:translateY(-2px);box-shadow:0 14px 34px -10px rgba(200,255,0,.7)}}
+.chip{white-space:nowrap;border:1px solid rgba(13,13,15,.12);background:#fff;color:#0D0D0F;transition:background .2s,color .2s,border-color .2s;min-height:40px}
+.chip[aria-pressed="true"]{background:#0D0D0F;color:var(--lime);border-color:#0D0D0F}
+.card{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+@media (hover:hover){.card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(13,13,15,.45)}.card:hover .ph img{transform:scale(1.06)}}
+.card:active{transform:scale(.98)}
+.card .ph img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.tilt{transition:transform .25s ease-out;will-change:transform}
+.marquee{display:flex;width:max-content;animation:mq 30s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.no-scrollbar{scrollbar-width:none}.no-scrollbar::-webkit-scrollbar{display:none}
+@media (max-width:639px){
+.snap-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scroll-padding-left:16px;padding:0 16px;margin-left:-16px;margin-right:-16px}
+.snap-row>*{scroll-snap-align:start;flex:none}}
+.lazy-sec{content-visibility:auto;contain-intrinsic-size:auto 900px}
+dialog{max-height:92dvh}
+dialog::backdrop{background:rgba(5,5,7,.7);backdrop-filter:blur(6px)}
+dialog[open]{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(40px)}}
+.modal-size[aria-pressed="true"]{background:#0D0D0F;color:var(--lime);border-color:#0D0D0F}
+.modal-size:disabled{opacity:.28;text-decoration:line-through;cursor:not-allowed}
+.heart[aria-pressed="true"] svg{fill:#E3262E;stroke:#E3262E}
+.bump{animation:bump .4s}@keyframes bump{50%{transform:scale(1.35)}}
+img{-webkit-user-drag:none}
+
+/* ---------- motion ---------- */
+.wl{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+.wl>span{display:inline-block;transform:translateY(108%);animation:wordUp 1s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*75ms + .15s)}
+@keyframes wordUp{to{transform:none}}
+.btn-lime{position:relative;overflow:hidden;isolation:isolate}
+.btn-lime::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.75) 50%,transparent 70%);transform:translateX(-130%);animation:sheen 5s ease-in-out infinite 1.5s}
+@keyframes sheen{0%,72%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+.float{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.lime-glow{animation:glow 4.5s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 1px rgba(200,255,0,.6),0 26px 70px -10px rgba(200,255,0,.55)}}
+.neon{animation:flicker 7s infinite}
+@keyframes flicker{0%,17%,21%,24%,52%,56%,100%{opacity:1}19%,23%,54%{opacity:.4}}
+.rv-img{clip-path:inset(14% 0 0 0 round 24px);opacity:0;transition:clip-path 1.1s cubic-bezier(.2,.8,.2,1),opacity .7s ease}
+.rv-img img{scale:1.18;transition:scale 1.5s cubic-bezier(.2,.8,.2,1),transform .7s}
+.rv-img.in{clip-path:inset(0 0 0 0 round 24px);opacity:1}
+.rv-img.in img{scale:1}
+.card-in{animation:cardIn .65s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes cardIn{from{opacity:0;transform:translateY(22px) scale(.96)}}
+.await .card{opacity:0}
+.marquee:hover{animation-play-state:paused}
+.chip:active,.modal-size:active{transform:scale(.94)}
+.modal-size[aria-pressed="true"]{animation:pick .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes pick{50%{transform:scale(1.08)}}
+.demo-strip{background-image:linear-gradient(90deg,#C8FF00,#e4ff6b,#C8FF00);background-size:200% 100%;animation:strip 6s linear infinite}
+@keyframes strip{to{background-position:-200% 0}}
+.pulse-dot{animation:pdot 1.8s ease-out infinite}
+@keyframes pdot{0%{box-shadow:0 0 0 0 rgba(51,194,77,.55)}100%{box-shadow:0 0 0 8px rgba(51,194,77,0)}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.wl>span{transform:none}.rv-img{clip-path:none;opacity:1}.rv-img img{scale:1}.await .card{opacity:1}}
+</style>
+<noscript><style>.rv,.rv-img{opacity:1!important;transform:none!important;clip-path:none!important}.rv-img img{scale:1!important}</style></noscript>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header id="hdr" class="fixed inset-x-0 top-0 z-50 transition-colors duration-300">
+  <div id="progress" class="pointer-events-none absolute left-0 top-0 z-10 h-[2px] w-full origin-left scale-x-0 bg-lime"></div>
+  <div class="demo-strip flex h-[30px] items-center justify-center gap-2 bg-lime px-3 text-center text-[11.5px] font-semibold text-ink sm:text-[12.5px]">
+    <span class="rounded-full bg-ink px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-lime">Демо</span>
+    <span class="sm:hidden">Концепт · цены и фото тестовые</span><span class="hidden sm:inline">Концепт сайта · цены, наличие и часть фото тестовые</span>
+  </div>
+  <div class="mx-auto flex h-[64px] max-w-7xl items-center justify-between gap-3 px-4 sm:h-[68px] sm:px-6">
+    <a href="#top" class="flex items-center gap-2">
+      <span class="font-display text-[15px] font-bold sm:text-lg">KROSS<span class="text-lime">·</span>STREET</span>
+      <span class="rounded-full border border-white/20 px-2 py-0.5 text-[10px] font-semibold tracking-[.16em] text-white/70">АСТАНА</span>
+    </a>
+    <nav class="hidden items-center gap-8 text-[15px] font-medium text-white/70 lg:flex">
+      <a href="#catalog" class="hover:text-lime">Каталог</a>
+      <a href="#lookbook" class="hover:text-lime">Новинки</a>
+      <a href="#how" class="hover:text-lime">Как заказать</a>
+      <a href="#visit" class="hover:text-lime">Адрес в Астане</a>
+    </nav>
+    <div class="flex items-center gap-1 sm:gap-2">
+      <button id="searchBtn" aria-label="Поиск" class="grid h-11 w-11 place-items-center rounded-full hover:bg-white/10">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <a href="#catalog" aria-label="Избранное" class="relative grid h-11 w-11 place-items-center rounded-full hover:bg-white/10">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 18.7 5 21 8.3 19.5 11.8 19.5 16.4 12 21 12 21Z"/></svg>
+        <span id="favCount" class="num absolute right-0.5 top-0.5 hidden min-w-[18px] rounded-full bg-lime px-1 text-center text-[11px] font-bold leading-[18px] text-ink">0</span>
+      </a>
+      <a href="https://wa.me/77751702825" target="_blank" rel="noopener" class="btn-lime hidden items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold sm:flex">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3Z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </div>
+  <div id="searchBar" class="hidden border-t border-white/10 bg-ink/95 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:px-6">
+      <input id="q" type="search" inputmode="search" enterkeyhint="search" placeholder="Jordan 4, Salomon, 2002R…" class="w-full rounded-full border border-white/15 bg-white/5 px-5 py-3 text-base text-white placeholder-white/40 outline-none focus:border-lime">
+      <button id="searchClose" class="shrink-0 px-1 text-sm text-white/60 hover:text-white">Закрыть</button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section id="top" class="grain relative overflow-hidden pt-[94px] sm:pt-[98px]">
+  <div class="pointer-events-none absolute -right-40 top-10 hidden h-[520px] w-[520px] rounded-full bg-lime/20 blur-[120px] sm:block"></div>
+  <div class="pointer-events-none absolute -left-40 bottom-0 hidden h-[380px] w-[380px] rounded-full bg-brand/20 blur-[120px] sm:block"></div>
+  <div class="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(70%_60%_at_80%_10%,rgba(200,255,0,.16),transparent)] sm:hidden"></div>
+
+  <div class="relative mx-auto grid max-w-7xl items-center gap-10 px-4 pb-12 pt-7 sm:px-6 lg:grid-cols-[1.15fr_.85fr] lg:gap-12 lg:pb-24 lg:pt-16">
+    <div>
+      <span class="rv inline-flex items-center gap-2 rounded-full border border-lime/30 bg-lime/10 px-3 py-1.5 text-[12px] font-semibold text-lime sm:text-[13px]">
+        🔥 В наличии в Астане • Топ-подборка
+      </span>
+      <h1 class="font-display mt-5 text-[34px] font-bold sm:mt-6 sm:text-[56px] lg:text-[62px] xl:text-[70px]">
+        <span class="wl"><span style="--i:0">Твоя</span></span> <span class="wl"><span style="--i:1">следующая</span></span> <span class="wl"><span style="--i:2">пара</span></span> <span class="wl"><span style="--i:3" class="text-lime">уже</span></span> <span class="wl"><span style="--i:4" class="text-lime">ждёт</span></span> <span class="wl"><span style="--i:5">в&nbsp;Астане</span></span>
+      </h1>
+      <p class="rv mt-5 max-w-xl text-[16px] leading-relaxed text-white/70 sm:mt-6 sm:text-[18px]">
+        Актуальное наличие размеров, честные цены и быстрая доставка по городу за&nbsp;60&nbsp;минут или самовывоз из шоурума на Туран,&nbsp;41а.
+      </p>
+      <div class="rv mt-7 grid gap-3 sm:mt-8 sm:flex">
+        <a href="#catalog" class="btn-lime inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-[16px] font-semibold">
+          Смотреть наличие
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>
+        </a>
+        <a href="https://wa.me/77751702825?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%BE%D0%BC%D0%BE%D0%B3%D0%B8%D1%82%D0%B5%20%D0%BF%D0%BE%D0%B4%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D1%80%D0%B0%D0%B7%D0%BC%D0%B5%D1%80" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-7 py-4 text-[16px] font-medium hover:border-white/60">
+          Подобрать размер в WhatsApp
+        </a>
+      </div>
+      <div class="rv mt-8 grid grid-cols-3 gap-2 border-t border-white/10 pt-5 sm:mt-10 sm:max-w-xl sm:gap-3 sm:pt-6">
+        <p><strong class="font-display num block text-[17px] font-semibold sm:text-2xl"><span data-count="100">100</span>+</strong> <span class="mt-1 block text-[13px] leading-tight text-white/55 sm:text-sm">пар в наличии</span></p>
+        <p><strong class="font-display num block text-[17px] font-semibold sm:text-2xl"><span data-count="5" data-dec="1">5,0</span> ★</strong> <span class="mt-1 block text-[13px] leading-tight text-white/55 sm:text-sm">рейтинг, 2207 оценок в 2ГИС</span></p>
+        <p><strong class="font-display num block text-[17px] font-semibold sm:text-2xl"><span data-count="60">60</span> мин</strong> <span class="mt-1 block text-[13px] leading-tight text-white/55 sm:text-sm">доставка по Астане</span></p>
+      </div>
+    </div>
+
+    <!-- Drop of the week -->
+    <div class="rv mx-auto w-full max-w-[440px] [perspective:1200px]">
+      <div class="float">
+      <div id="tilt" class="tilt relative rounded-[26px] border border-white/10 bg-ink2 p-2.5 lime-glow sm:p-3">
+        <div class="relative overflow-hidden rounded-[20px]">
+          <img src="img/drop.webp" width="820" height="1230" alt="Nike × Cactus Plant Flea Market Flea 2 на витрине Kross Street" fetchpriority="high" class="aspect-[4/4.2] w-full object-cover object-bottom sm:aspect-[4/4.6]">
+          <span class="absolute left-3 top-3 rounded-full bg-lime px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-ink">Дроп недели</span>
+          <span class="absolute right-3 top-3 rounded-full bg-black/60 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur">● В наличии</span>
+        </div>
+        <div class="flex items-end justify-between gap-3 px-2 pb-2 pt-4">
+          <div>
+            <div class="text-[12px] font-medium uppercase tracking-widest text-white/50">Nike × CPFM</div>
+            <div class="font-display mt-1 text-[19px] font-semibold">Flea 2 “Green”</div>
+            <div class="num mt-3 flex gap-1.5 text-[13px] font-semibold">
+              <span class="rounded-lg border border-white/15 px-2 py-1">40</span><span class="rounded-lg border border-white/15 px-2 py-1">41</span><span class="rounded-lg border border-white/15 px-2 py-1">42</span><span class="rounded-lg border border-white/15 px-2 py-1">43</span>
+            </div>
+          </div>
+          <div class="text-right">
+            <div class="font-display num text-[22px] font-semibold text-lime sm:text-2xl">99 900 ₸</div>
+            <button data-open="drop" class="mt-2 py-1 text-[15px] font-semibold underline decoration-lime decoration-2 underline-offset-4">Заказать</button>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="relative border-y border-white/10 bg-lime py-3 text-ink">
+    <div class="overflow-hidden">
+      <div class="marquee font-display text-[13px] font-semibold uppercase sm:text-base">
+        <span class="px-5">Nike</span><span>✦</span><span class="px-5">Jordan</span><span>✦</span><span class="px-5">New Balance</span><span>✦</span><span class="px-5">Salomon</span><span>✦</span><span class="px-5">Adidas</span><span>✦</span><span class="px-5">ASICS</span><span>✦</span><span class="px-5">Carhartt</span><span>✦</span><span class="px-5">Stone Island</span><span>✦</span><span class="px-5">Прыжок к комфорту</span><span>✦</span>
+        <span class="px-5">Nike</span><span>✦</span><span class="px-5">Jordan</span><span>✦</span><span class="px-5">New Balance</span><span>✦</span><span class="px-5">Salomon</span><span>✦</span><span class="px-5">Adidas</span><span>✦</span><span class="px-5">ASICS</span><span>✦</span><span class="px-5">Carhartt</span><span>✦</span><span class="px-5">Stone Island</span><span>✦</span><span class="px-5">Прыжок к комфорту</span><span>✦</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOOKBOOK ============ -->
+<section id="lookbook" class="bg-ink py-14 sm:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <span class="rv text-[12px] font-semibold uppercase tracking-[.2em] text-lime">Лукбук</span>
+        <h2 class="rv font-display mt-3 text-[28px] font-bold sm:text-5xl">Культура, а&nbsp;не&nbsp;просто полки</h2>
+      </div>
+      <p class="rv max-w-sm text-[15px] text-white/60">Редкие коллабы, баскетбольная классика и&nbsp;пары на&nbsp;каждый день — всё это живёт на&nbsp;Туран, 41а.</p>
+    </div>
+
+    <!-- mobile: swipe -->
+    <div class="snap-row no-scrollbar mt-7 sm:hidden">
+      <figure class="relative w-[82%] overflow-hidden rounded-3xl"><img src="img/pile.webp" loading="lazy" decoding="async" alt="Россыпь редких кроссовок на ковре" class="aspect-[4/5] w-full object-cover"><figcaption class="absolute bottom-3 left-3 rounded-full bg-black/55 px-3 py-1 text-[12px] font-medium backdrop-blur">Коллекция недели</figcaption></figure>
+      <figure class="relative w-[82%] overflow-hidden rounded-3xl"><img src="img/legends.webp" loading="lazy" decoding="async" alt="Мурал KROSS STREET с легендами баскетбола" class="aspect-[4/5] w-full object-cover object-top"><figcaption class="absolute bottom-3 left-3 rounded-full bg-black/55 px-3 py-1 text-[12px] font-medium backdrop-blur">Наша стена легенд</figcaption></figure>
+      <figure class="relative w-[82%] overflow-hidden rounded-3xl"><img src="img/detail.webp" loading="lazy" decoding="async" alt="Детали кроссовка крупным планом" class="aspect-[4/5] w-full object-cover"><figcaption class="absolute bottom-3 left-3 rounded-full bg-black/55 px-3 py-1 text-[12px] font-medium backdrop-blur">Детали решают</figcaption></figure>
+      <figure class="relative w-[82%] overflow-hidden rounded-3xl"><img src="img/marble.webp" loading="lazy" decoding="async" alt="Белые кроссовки на мраморном полу" class="aspect-[4/5] w-full object-cover"><figcaption class="absolute bottom-3 left-3 rounded-full bg-black/55 px-3 py-1 text-[12px] font-medium backdrop-blur">Clean white</figcaption></figure>
+      <figure class="relative w-[82%] overflow-hidden rounded-3xl"><img src="img/display.webp" loading="lazy" decoding="async" alt="Витрина с Jordan 1 и Nike Flea" class="aspect-[4/5] w-full object-cover"><figcaption class="absolute bottom-3 left-3 rounded-full bg-black/55 px-3 py-1 text-[12px] font-medium backdrop-blur">Витрина</figcaption></figure>
+    </div>
+    <div class="mt-3 flex justify-center gap-1.5 sm:hidden" aria-hidden="true"><span class="h-1.5 w-5 rounded-full bg-lime"></span><span class="h-1.5 w-1.5 rounded-full bg-white/25"></span><span class="h-1.5 w-1.5 rounded-full bg-white/25"></span><span class="h-1.5 w-1.5 rounded-full bg-white/25"></span><span class="h-1.5 w-1.5 rounded-full bg-white/25"></span></div>
+
+    <!-- desktop: bento -->
+    <div class="mt-10 hidden auto-rows-[230px] grid-cols-4 gap-3 sm:grid">
+      <figure class="rv-imggroup relative col-span-2 row-span-2 overflow-hidden rounded-3xl"><img src="img/pile.webp" loading="lazy" decoding="async" alt="Россыпь редких кроссовок на ковре" class="h-full w-full object-cover transition duration-700 group-hover:scale-105"><figcaption class="absolute bottom-4 left-4 rounded-full bg-black/55 px-3.5 py-1.5 text-sm font-medium backdrop-blur">Коллекция недели</figcaption></figure>
+      <figure class="rv-imggroup relative row-span-2 overflow-hidden rounded-3xl"><img src="img/legends.webp" loading="lazy" decoding="async" alt="Мурал KROSS STREET с легендами баскетбола" class="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105"><figcaption class="absolute bottom-4 left-4 rounded-full bg-black/55 px-3.5 py-1.5 text-sm font-medium backdrop-blur">Стена легенд</figcaption></figure>
+      <figure class="rv-imggroup relative overflow-hidden rounded-3xl"><img src="img/detail.webp" loading="lazy" decoding="async" alt="Детали кроссовка крупным планом" class="h-full w-full object-cover transition duration-700 group-hover:scale-105"></figure>
+      <figure class="rv-imggroup relative overflow-hidden rounded-3xl"><img src="img/marble.webp" loading="lazy" decoding="async" alt="Белые кроссовки на мраморном полу" class="h-full w-full object-cover transition duration-700 group-hover:scale-105"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CATALOG ============ -->
+<section id="catalog" class="bg-paper pb-16 pt-14 text-ink sm:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <span class="rv inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[.2em] text-ink/55"><span class="pulse-dot h-2 w-2 rounded-full bg-[#33c24d]"></span>Обновлено сегодня</span>
+        <h2 class="rv font-display mt-3 text-[28px] font-bold sm:text-5xl">В наличии прямо сейчас</h2>
+        <p class="rv mt-3 inline-flex items-center gap-2 rounded-full border border-ink/15 bg-white px-3 py-1.5 text-[12px] font-semibold uppercase tracking-wider text-ink/70"><span class="h-1.5 w-1.5 rounded-full bg-[#f59e0b]"></span>Демо · цена и наличие условные</p>
+      </div>
+      <p id="resultCount" class="num text-[15px] text-ink/60">8 моделей</p>
+    </div>
+  </div>
+
+  <!-- filters: sticky on mobile -->
+  <div id="filters" class="sticky top-[94px] z-30 mt-5 border-b border-ink/5 bg-paper/90 py-3 backdrop-blur-md sm:static sm:mt-8 sm:border-0 sm:bg-transparent sm:py-0 sm:backdrop-blur-0">
+    <div class="mx-auto max-w-7xl space-y-2.5 px-4 sm:px-6">
+      <div class="flex items-center gap-3">
+        <span class="hidden w-[64px] shrink-0 text-[12px] font-semibold uppercase tracking-wider text-ink/50 sm:block">Бренд</span>
+        <div id="brandFilters" class="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:px-0"><!--BRANDS--></div>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="hidden w-[64px] shrink-0 text-[12px] font-semibold uppercase tracking-wider text-ink/50 sm:block">Размер</span>
+        <div id="sizeFilters" class="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:px-0"><!--SIZES--></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <div id="grid" class="mt-5 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-5 lg:grid-cols-4"><!--GRID--></div>
+    <div id="empty"></div>
+    <template id="emptyTpl">
+      <div class="mt-6 rounded-3xl border border-dashed border-ink/20 bg-white p-8 text-center sm:p-10">
+        <div class="font-display text-[19px] font-semibold">Такой пары сейчас нет на витрине</div>
+        <p class="mt-2 text-ink/65">Напишите нам — проверим склад и привезём под заказ.</p>
+        <a href="https://wa.me/77751702825" target="_blank" rel="noopener" class="mt-5 inline-flex rounded-full bg-ink px-6 py-3.5 font-semibold text-lime">Спросить в WhatsApp</a>
+      </div>
+    </template>
+  </div>
+</section>
+
+<!-- ============ HOW ============ -->
+<section id="how" class="grain lazy-sec relative bg-ink py-14 sm:py-24">
+  <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
+    <span class="rv text-[12px] font-semibold uppercase tracking-[.2em] text-lime">Как заказать</span>
+    <h2 class="rv font-display mt-3 max-w-3xl text-[28px] font-bold sm:text-5xl">Выбрал онлайн — <span class="neon">примерил</span> вживую</h2>
+    <div class="mt-8 grid gap-3 sm:mt-12 sm:gap-4 md:grid-cols-3">
+      <div class="rv flex gap-4 rounded-3xl border border-white/10 bg-ink2 p-5 sm:block sm:p-7">
+        <div class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-lime text-ink"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/></svg></div>
+        <div><h3 class="font-display text-[17px] font-semibold sm:mt-6 sm:text-xl">Примерка в шоуруме</h3>
+        <p class="mt-2 text-[15px] leading-relaxed text-white/65 sm:mt-3">Туран, 41а. Закажите пару в WhatsApp — она будет ждать вас на кассе.</p></div>
+      </div>
+      <div class="rv flex gap-4 rounded-3xl border border-white/10 bg-ink2 p-5 sm:block sm:p-7">
+        <div class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-lime text-ink"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div>
+        <div><h3 class="font-display text-[17px] font-semibold sm:mt-6 sm:text-xl">Яндекс / InDrive за час</h3>
+        <p class="mt-2 text-[15px] leading-relaxed text-white/65 sm:mt-3">Отправим курьером в любую точку Астаны. Оплата Kaspi или при получении.</p></div>
+      </div>
+      <div class="rv flex gap-4 rounded-3xl border border-white/10 bg-ink2 p-5 sm:block sm:p-7">
+        <div class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-lime text-ink"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg></div>
+        <div><h3 class="font-display text-[17px] font-semibold sm:mt-6 sm:text-xl">Живые фото и видео</h3>
+        <p class="mt-2 text-[15px] leading-relaxed text-white/65 sm:mt-3">Перед отправкой снимем вашу пару со всех сторон, бирки и коробку.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SHOWROOM ============ -->
+<section class="lazy-sec bg-ink pb-14 sm:pb-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <span class="rv text-[12px] font-semibold uppercase tracking-[.2em] text-lime">Шоурум</span>
+        <h2 class="rv font-display mt-3 text-[28px] font-bold sm:text-5xl">Заходи, мы&nbsp;на&nbsp;Туран</h2>
+      </div>
+      <p class="rv max-w-sm text-[15px] text-white/60">Пр. Туран, 41а · ежедневно 10:00–21:00. Стена с кроссовками, неон «прыжок к комфорту», мурал с Bulls и вода для гостей.</p>
+    </div>
+    <div class="snap-row no-scrollbar mt-7 sm:hidden">
+      <img src="img/hall.webp" loading="lazy" decoding="async" alt="Зал магазина Kross Street со стеной кроссовок" class="aspect-[4/5] w-[82%] rounded-3xl object-cover">
+      <img src="img/wall.webp" loading="lazy" decoding="async" alt="Стена с кроссовками и оранжевые пуфы" class="aspect-[4/5] w-[82%] rounded-3xl object-cover">
+      <img src="img/mural.webp" loading="lazy" decoding="async" alt="Мурал с Bulls в зале" class="aspect-[4/5] w-[82%] rounded-3xl object-cover">
+      <img src="img/rack.webp" loading="lazy" decoding="async" alt="Одежда Nike Tech Fleece" class="aspect-[4/5] w-[82%] rounded-3xl object-cover object-top">
+    </div>
+    <div class="mt-10 hidden auto-rows-[220px] grid-cols-4 gap-3 sm:grid">
+      <figure class="rv-imgcol-span-2 row-span-2 overflow-hidden rounded-3xl"><img src="img/hall.webp" loading="lazy" decoding="async" alt="Зал магазина Kross Street со стеной кроссовок" class="h-full w-full object-cover transition duration-700 hover:scale-105"></figure>
+      <figure class="rv-imgoverflow-hidden rounded-3xl"><img src="img/mural.webp" loading="lazy" decoding="async" alt="Мурал с Bulls в зале" class="h-full w-full object-cover transition duration-700 hover:scale-105"></figure>
+      <figure class="rv-imgrow-span-2 overflow-hidden rounded-3xl"><img src="img/wall.webp" loading="lazy" decoding="async" alt="Стена с кроссовками и оранжевые пуфы" class="h-full w-full object-cover transition duration-700 hover:scale-105"></figure>
+      <figure class="rv-imgoverflow-hidden rounded-3xl"><img src="img/rack.webp" loading="lazy" decoding="async" alt="Одежда Nike Tech Fleece" class="h-full w-full object-cover object-top transition duration-700 hover:scale-105"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section class="lazy-sec bg-paper py-14 text-ink sm:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
+      <div class="min-w-0">
+        <span class="rv text-[12px] font-semibold uppercase tracking-[.2em] text-ink/55">Отзывы в 2ГИС</span>
+        <div class="rv mt-4 flex items-end gap-4">
+          <div class="font-display num text-[76px] font-bold leading-none sm:text-[88px]">5,0</div>
+          <div class="pb-2.5">
+            <div class="text-lg tracking-widest text-[#f5b301]">★★★★★</div>
+            <div class="text-[14px] text-ink/60">2207 оценок · 1600+ отзывов</div>
+          </div>
+        </div>
+        <p class="rv mt-5 max-w-md text-[16px] leading-relaxed text-ink/70">Чаще всего покупатели благодарят консультантов по имени — Айганым, Ботагоз, Амину, Нурай и Даниеля.</p>
+        <div class="snap-row no-scrollbar mt-7 sm:mx-0 sm:grid sm:gap-3 sm:overflow-visible sm:p-0">
+          <blockquote class="w-[85%] rounded-2xl bg-white p-5 shadow-[0_1px_0_rgba(0,0,0,.06)] sm:w-auto">
+            <p class="text-[16px] leading-relaxed">«Большой выбор, приятная атмосфера, всё на высшем уровне. Помогла с выбором и всё подробно объяснила».</p>
+            <footer class="mt-3 text-[13px] text-ink/55">Shyngys · 2 посещения</footer>
+          </blockquote>
+          <blockquote class="w-[85%] rounded-2xl bg-white p-5 shadow-[0_1px_0_rgba(0,0,0,.06)] sm:w-auto">
+            <p class="text-[16px] leading-relaxed">«Покупали дочке обувь, заодно и себе приобрели. Будем покупать ещё».</p>
+            <footer class="mt-3 text-[13px] text-ink/55">Зарина · подтверждённый визит</footer>
+          </blockquote>
+          <blockquote class="w-[85%] rounded-2xl bg-white p-5 shadow-[0_1px_0_rgba(0,0,0,.06)] sm:w-auto">
+            <p class="text-[16px] leading-relaxed">«Өте әдемі магазин, көп варианттар ұсынып, жақсы кроссовки таңдауға көмектесті».</p>
+            <footer class="mt-3 text-[13px] text-ink/55">Арман · 2 посещения</footer>
+          </blockquote>
+        </div>
+      </div>
+      <div>
+        <div class="rv mb-4 flex items-center justify-between">
+          <span class="font-display text-[18px] font-semibold">Фото покупателей</span>
+          <span class="text-[13px] text-ink/55">из отзывов</span>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <figure class="rv-imgrelative overflow-hidden rounded-3xl"><img src="img/bagmural.webp" loading="lazy" decoding="async" alt="Покупатель с лаймовым пакетом Kross Street у мурала" class="aspect-[3/4] w-full object-cover"><figcaption class="absolute bottom-3 left-3 right-3 rounded-full bg-lime px-3 py-1 text-center text-[12px] font-semibold">Тот самый лаймовый пакет</figcaption></figure>
+          <figure class="rv-imgrelative mt-8 overflow-hidden rounded-3xl sm:mt-10"><img src="img/pink.webp" loading="lazy" decoding="async" alt="Jordan с розовыми шнурками и цветы" class="aspect-[3/4] w-full object-cover"></figure>
+          <figure class="rv-imgrelative -mt-8 overflow-hidden rounded-3xl sm:-mt-10"><img src="img/bag.webp" loading="lazy" decoding="async" alt="Покупка в коробке рядом с фирменным пакетом" class="aspect-[3/4] w-full object-cover"></figure>
+          <figure class="rv-imgrelative overflow-hidden rounded-3xl"><img src="img/nb2002.webp" loading="lazy" decoding="async" alt="New Balance 2002R на ноге покупателя" class="aspect-[3/4] w-full object-cover"></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISIT ============ -->
+<section id="visit" class="grain lazy-sec relative bg-ink py-14 sm:py-24">
+  <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
+    <div class="overflow-hidden rounded-[28px] border border-white/10 bg-ink2 lg:grid lg:grid-cols-2">
+      <div class="relative h-[260px] sm:h-auto sm:min-h-[340px]">
+        <img src="img/facade.webp" loading="lazy" decoding="async" alt="Фасад Kross Street на Туран 41а" class="absolute inset-0 h-full w-full object-cover object-[center_30%]">
+        <div class="absolute inset-0 bg-gradient-to-t from-ink2 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-ink2"></div>
+      </div>
+      <div class="p-5 sm:p-12">
+        <span class="text-[12px] font-semibold uppercase tracking-[.2em] text-lime">Адрес в Астане</span>
+        <h2 class="font-display mt-3 text-[26px] font-bold sm:text-4xl">Проспект Туран, 41а</h2>
+        <p class="mt-2 text-[15px] text-white/60">Нура район · мультибрендовый магазин</p>
+        <dl class="mt-6 divide-y divide-white/10 text-[15px] sm:mt-8">
+          <div class="flex justify-between gap-4 py-3.5"><dt class="text-white/55">Режим работы</dt><dd class="text-right font-semibold">Ежедневно<br class="sm:hidden"> 10:00 – 21:00</dd></div>
+          <div class="flex justify-between gap-4 py-3.5"><dt class="text-white/55">Телефон</dt><dd><a href="tel:+77751702825" class="num font-semibold hover:text-lime">+7 775 170 28 25</a></dd></div>
+          <div class="flex justify-between gap-4 py-3.5"><dt class="text-white/55">Instagram</dt><dd><a href="https://instagram.com/kross_street_astana" target="_blank" rel="noopener" class="font-semibold hover:text-lime">@kross_street_astana</a></dd></div>
+        </dl>
+        <div class="mt-6 grid gap-2.5 sm:mt-8 sm:grid-cols-3 sm:gap-3">
+          <a href="https://wa.me/77751702825" target="_blank" rel="noopener" class="btn-lime rounded-full px-5 py-4 text-center text-[15px] font-semibold">WhatsApp</a>
+          <a href="https://2gis.kz/astana/firm/70000001084416946" target="_blank" rel="noopener" class="rounded-full border border-white/25 px-5 py-4 text-center text-[15px] font-medium hover:border-white/60">Маршрут в 2ГИС</a>
+          <a href="https://instagram.com/kross_street_astana" target="_blank" rel="noopener" class="rounded-full border border-white/25 px-5 py-4 text-center text-[15px] font-medium hover:border-white/60">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-white/10 bg-ink py-9 text-[14px] text-white/50" style="padding-bottom:calc(96px + env(safe-area-inset-bottom))">
+  <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6">
+    <p class="flex flex-wrap items-center gap-x-3 gap-y-1"><span class="font-display font-bold text-white">KROSS<span class="text-lime">·</span>STREET</span> <span class="text-white/30">—</span> <span class="neon font-sans text-[14px] font-semibold">прыжок к комфорту</span></p>
+    <p>Астана, пр. Туран, 41а · ежедневно 10:00–21:00</p>
+    <p class="w-full rounded-2xl border border-white/10 bg-white/[.03] px-4 py-3 text-[13px] leading-relaxed text-white/60">Демо-концепт сайта, подготовлен как предложение для KROSS STREET. Цены, наличие и часть фото тестовые. Фото взяты из открытой галереи магазина в 2ГИС.</p>
+  </div>
+</footer>
+
+<!-- mobile bottom CTA -->
+<div id="mbar" class="fixed inset-x-3 z-40 flex gap-2 transition-transform duration-300 sm:hidden" style="bottom:calc(12px + env(safe-area-inset-bottom))">
+  <a href="#catalog" class="flex-1 rounded-full bg-white py-3.5 text-center text-[15px] font-semibold text-ink shadow-[0_10px_30px_-8px_rgba(0,0,0,.6)]">Каталог</a>
+  <a href="https://wa.me/77751702825" target="_blank" rel="noopener" class="btn-lime flex-1 rounded-full py-3.5 text-center text-[15px] font-semibold shadow-[0_10px_30px_-8px_rgba(0,0,0,.6)]">WhatsApp</a>
+</div>
+
+<!-- ============ QUICK VIEW ============ -->
+<dialog id="qv" class="m-0 mt-auto w-full max-w-none overflow-y-auto overscroll-contain rounded-t-[26px] bg-white p-0 text-ink sm:m-auto sm:max-w-3xl sm:rounded-[28px]">
+  <div class="sticky top-0 z-10 flex justify-center bg-transparent pt-2 sm:hidden"><span class="h-1.5 w-10 rounded-full bg-ink/15"></span></div>
+  <div class="grid sm:grid-cols-2">
+    <div class="relative bg-paper">
+      <img id="qvImg" src="data:," alt="" class="aspect-[4/3] w-full object-cover sm:aspect-auto sm:h-full">
+      <button id="qvClose" aria-label="Закрыть" class="absolute right-3 top-3 grid h-11 w-11 place-items-center rounded-full bg-white/95 text-2xl leading-none shadow">×</button>
+    </div>
+    <div class="flex flex-col p-5 sm:p-8">
+      <div id="qvBrand" class="text-[12px] font-semibold uppercase tracking-widest text-ink/50"></div>
+      <h3 id="qvName" class="font-display mt-1 text-[21px] font-semibold leading-tight sm:text-2xl"></h3>
+      <div id="qvPrice" class="font-display num mt-2 text-[22px] font-semibold sm:mt-3 sm:text-2xl"></div>
+      <div class="mt-5 flex items-center justify-between sm:mt-6">
+        <span class="text-[15px] font-semibold">Размер (EU)</span>
+        <span class="text-[12px] text-ink/50">зачёркнуты — нет в наличии</span>
+      </div>
+      <div id="qvSizes" class="num mt-3 grid grid-cols-4 gap-2"></div>
+      <div class="mt-5 rounded-2xl bg-paper p-4 text-[14px]">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-ink/50">Сообщение в WhatsApp</div>
+        <p id="qvMsg" class="mt-1.5 text-ink/85"></p>
+      </div>
+      <div class="sticky bottom-0 -mx-5 mt-4 bg-white px-5 pb-[calc(12px+env(safe-area-inset-bottom))] pt-2 sm:static sm:mx-0 sm:px-0 sm:pb-0">
+        <a id="qvOrder" href="#" target="_blank" rel="noopener" aria-disabled="true" class="flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-4 text-[16px] font-semibold text-lime transition aria-disabled:pointer-events-none aria-disabled:opacity-40">Оформить заказ в WhatsApp</a>
+        <p class="mt-2.5 text-center text-[12px] text-ink/50">Без предоплаты · примерка или доставка за 60 минут</p>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script id="core">
+const WA='77751702825';
+const PRODUCTS=[
+  {id:'af1',   brand:'Nike',        name:'Air Force 1 ’07 “Triple White”', price:49900,  sizes:[38,39,40,41,42,43], badge:'Хит',            img:'img/af1.webp',     pos:'center 22%'},
+  {id:'j4',    brand:'Jordan',      name:'Air Jordan 4 Retro “Sail”',       price:129900, sizes:[40,41,42],          badge:'Хит',            img:'img/j4.webp',      pos:'center'},
+  {id:'nb2002',brand:'New Balance', name:'2002R “Protection Pack”',         price:79900,  sizes:[41,42,43,44],       badge:'',               img:'img/nb2002.webp',  pos:'center 60%'},
+  {id:'jack',  brand:'Jordan',      name:'Jumpman Jack TR × Travis Scott',  price:189900, sizes:[42],                badge:'Последняя пара', img:'img/jack.webp',    pos:'32% center'},
+  {id:'xt6b',  brand:'Salomon',     name:'XT-6 GTX “Black Silver”',         price:109900, sizes:[40,41,42,43,44],    badge:'Новинка',        img:'img/xt6black.webp',pos:'center 45%'},
+  {id:'xt6k',  brand:'Salomon',     name:'XT-6 “Vintage Khaki”',            price:104900, sizes:[39,40,41],          badge:'',               img:'img/xt6brown.webp',pos:'center 70%'},
+  {id:'ky5',   brand:'Nike',        name:'Kyrie 5 “Squidward”',             price:69900,  sizes:[41,43],             badge:'Последняя пара', img:'img/kyrie5.webp',  pos:'25% center'},
+  {id:'ky7',   brand:'Nike',        name:'Kyrie 7 “Weatherman”',            price:74900,  sizes:[38,39,40],          badge:'',               img:'img/kyrie7.webp',  pos:'center'},
+];
+const DROP={id:'drop',brand:'Nike × CPFM',name:'Flea 2 “Green”',price:99900,sizes:[40,41,42,43],img:'img/drop.webp',pos:'center bottom'};
+const BRANDS=['Все','Nike','Jordan','New Balance','Salomon'];
+const SIZES=[38,39,40,41,42,43,44];
+const state={brand:'Все',size:null,q:''};
+const fav=new Set();
+const fmt=n=>n.toLocaleString('ru-RU').replace(/[\s,]/g,' ')+' ₸';
+const full=p=>p.name.includes(p.brand)?p.name:`${p.brand} ${p.name}`;
+const waLink=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+
+function chipsHTML(items,key,label){
+  const cur=key==='brand'?state.brand:(state.size??'all');
+  return items.map(v=>`<button class="chip num rounded-full px-4 text-[14px] font-semibold" data-${key}="${v}" aria-pressed="${cur==v}">${label(v)}</button>`).join(' ');
+}
+const brandsHTML=()=>chipsHTML(BRANDS,'brand',v=>v);
+const sizesHTML=()=>chipsHTML(['all',...SIZES],'size',v=>v==='all'?'Все размеры':v);
+function filtered(){
+  const q=state.q.trim().toLowerCase();
+  return PRODUCTS.filter(p=>(state.brand==='Все'||p.brand===state.brand)&&(state.size===null||p.sizes.includes(state.size))&&(!q||(p.brand+' '+p.name).toLowerCase().includes(q)));
+}
+const gridHTML=()=>filtered().map(card).join('\n');
+function card(p,i){
+  const sizes=p.sizes.map(s=>`<span class="rounded-md px-1.5 py-0.5 text-[12px] font-semibold ${state.size===s?'bg-lime':'bg-ink/5'}">${s}</span>`).join(' ');
+  const badge=p.badge?`<span class="absolute left-2 top-2 rounded-full ${p.badge==='Последняя пара'?'bg-brand text-white':p.badge==='Новинка'?'bg-ink text-lime':'bg-lime text-ink'} px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide sm:left-2.5 sm:top-2.5">${p.badge}</span>`:'';
+  return `<article class="card group flex cursor-pointer flex-col overflow-hidden rounded-[20px] bg-white" data-id="${p.id}" tabindex="0" aria-label="${full(p)}">
+    <div class="ph relative overflow-hidden bg-paper">
+      <img src="${p.img}" alt="${full(p)}" ${i<2?'':'loading="lazy"'} decoding="async" class="aspect-square w-full object-cover sm:aspect-[4/4.4]" style="object-position:${p.pos}">
+      ${badge}
+      <button class="heart absolute right-1.5 top-1.5 grid h-10 w-10 place-items-center rounded-full bg-white/90 backdrop-blur sm:right-2.5 sm:top-2.5" data-fav="${p.id}" aria-pressed="${fav.has(p.id)}" aria-label="В избранное">
+        <svg width="17" height="17" fill="none" stroke="#0D0D0F" stroke-width="2" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 18.7 5 21 8.3 19.5 11.8 19.5 16.4 12 21 12 21Z"/></svg>
+      </button>
+    </div>
+    <div class="flex flex-1 flex-col p-3 sm:p-4">
+      <div class="flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-wider text-ink/50"><span>${p.brand}</span><span class="hidden items-center gap-1 normal-case tracking-normal text-[#1f9d3a] sm:inline-flex"><span class="h-1.5 w-1.5 rounded-full bg-[#33c24d]"></span>в наличии</span></div>
+      <h3 class="mt-1 line-clamp-2 text-[14px] font-medium leading-snug sm:text-[15px]">${p.name}</h3>
+      <div class="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1"><span class="font-display num text-[16px] font-semibold sm:text-lg">${fmt(p.price)}</span> <span class="rounded bg-[#fef3c7] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#92400e]">демо-цена</span></div>
+      <div class="num mt-2 flex flex-wrap gap-1">${sizes}</div>
+      <div class="mt-auto pt-3">
+        <button type="button" class="flex min-h-[42px] w-full items-center justify-center rounded-full bg-ink px-3 text-[14px] font-semibold text-lime transition sm:group-hover:bg-[#25d366] sm:group-hover:text-white">Заказать</button>
+      </div>
+    </div>
+  </article>`;
+}
+</script>
+<script>
+const $=s=>document.querySelector(s);
+function renderFilters(){$('#brandFilters').innerHTML=brandsHTML();$('#sizeFilters').innerHTML=sizesHTML();}
+function render(animate){
+  const list=filtered();
+  const g=$('#grid');g.innerHTML=list.map(card).join('');
+  if(animate)g.querySelectorAll('.card').forEach((c,i)=>{c.classList.add('card-in');c.style.animationDelay=(i*55)+'ms';});
+  const e=$('#empty');e.innerHTML=list.length?'':$('#emptyTpl').innerHTML;
+  const w=n=>n%10===1&&n%100!==11?'модель':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'модели':'моделей');
+  $('#resultCount').textContent=`${list.length} ${w(list.length)}`+(state.size?` · размер ${state.size}`:'');
+}
+function scrollToGrid(){const f=$('#filters');if(innerWidth<640&&f.getBoundingClientRect().top>100)return;const y=$('#catalog').getBoundingClientRect().top+scrollY+(innerWidth<640?30:-30);if(scrollY>y)window.scrollTo({top:y,behavior:'smooth'});}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-brand]');if(b){state.brand=b.dataset.brand;renderFilters();render(true);scrollToGrid();return;}
+  const s=e.target.closest('[data-size]');if(s){state.size=s.dataset.size==='all'?null:+s.dataset.size;renderFilters();render(true);scrollToGrid();return;}
+  const f=e.target.closest('[data-fav]');
+  if(f){e.stopPropagation();const id=f.dataset.fav;fav.has(id)?fav.delete(id):fav.add(id);f.setAttribute('aria-pressed',fav.has(id));
+    const c=$('#favCount');c.textContent=fav.size;c.classList.toggle('hidden',!fav.size);c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');if(navigator.vibrate)navigator.vibrate(10);return;}
+  if(e.target.closest('[data-wa]'))return;
+  if(e.target.closest('[data-open]')){openQV(DROP);return;}
+  const c=e.target.closest('article[data-id]');if(c)openQV(PRODUCTS.find(p=>p.id===c.dataset.id));
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('article[data-id]'))openQV(PRODUCTS.find(p=>p.id===e.target.dataset.id));});
+
+const qv=$('#qv');let cur=null,pick=null;
+function updMsg(){const t=`Здравствуйте! Хочу заказать ${full(cur)}, размер ${pick??'…'}`;$('#qvMsg').textContent=t;const a=$('#qvOrder');a.href=pick?waLink(t):'#';a.setAttribute('aria-disabled',!pick);}
+function openQV(p){
+  cur=p;pick=(state.size&&p.sizes.includes(state.size))?state.size:(p.sizes.length===1?p.sizes[0]:null);
+  const im=$('#qvImg');im.src=p.img;im.alt=full(p);im.style.objectPosition=p.pos;
+  $('#qvBrand').textContent=p.brand;$('#qvName').textContent=p.name;$('#qvPrice').textContent=fmt(p.price);
+  $('#qvSizes').innerHTML=SIZES.map(s=>`<button class="modal-size min-h-[48px] rounded-xl border border-ink/15 text-[16px] font-semibold" data-ms="${s}" ${p.sizes.includes(s)?'':'disabled'} aria-pressed="${pick===s}">${s}</button>`).join('');
+  updMsg();qv.showModal();qv.scrollTop=0;document.documentElement.style.overflow='hidden';
+}
+qv.addEventListener('close',()=>document.documentElement.style.overflow='');
+$('#qvSizes').addEventListener('click',e=>{const b=e.target.closest('[data-ms]');if(!b||b.disabled)return;pick=+b.dataset.ms;$('#qvSizes').querySelectorAll('[data-ms]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.ms===pick));updMsg();});
+$('#qvClose').onclick=()=>qv.close();
+qv.addEventListener('click',e=>{if(e.target===qv)qv.close();});
+// swipe down to close (mobile)
+let sy=null;qv.addEventListener('touchstart',e=>{sy=qv.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
+qv.addEventListener('touchend',e=>{if(sy!==null&&e.changedTouches[0].clientY-sy>90)qv.close();sy=null},{passive:true});
+
+const sb=$('#searchBar');
+$('#searchBtn').onclick=()=>{sb.classList.remove('hidden');$('#q').focus();};
+$('#searchClose').onclick=()=>{sb.classList.add('hidden');$('#q').value='';state.q='';render();};
+$('#q').addEventListener('input',e=>{state.q=e.target.value;render(true);if(state.q.length===1)$('#catalog').scrollIntoView();});
+
+// header bg + hide mobile bar while filters/footer would be covered
+const hdr=$('#hdr'),mbar=$('#mbar');let lastY=0;
+const onScroll=()=>{const y=scrollY,s=y>20;hdr.classList.toggle('bg-ink/90',s);hdr.classList.toggle('backdrop-blur-xl',s);hdr.classList.toggle('border-b',s);hdr.classList.toggle('border-white/10',s);
+  mbar.style.transform=(y>lastY&&y>400)?'translateY(140%)':'';lastY=y;};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+const tilt=$('#tilt');
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+  tilt.addEventListener('mousemove',e=>{const r=tilt.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tilt.style.transform=`rotateY(${x*10}deg) rotateX(${-y*10}deg)`;});
+  tilt.addEventListener('mouseleave',()=>tilt.style.transform='');
+}
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -5% 0px'});
+document.querySelectorAll('.rv,.rv-img').forEach(el=>io.observe(el));
+
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// count-up numbers
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,to=+el.dataset.count,dec=+(el.dataset.dec||0),t0=performance.now(),D=1400;
+  if(reduce)return;const step=t=>{const k=Math.min(1,(t-t0)/D),v=to*(1-Math.pow(1-k,3));el.textContent=dec?v.toFixed(dec).replace('.',','):Math.round(v);if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);}),{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+// scroll progress
+const prog=$('#progress');
+addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${m>0?scrollY/m:0})`;},{passive:true});
+
+// catalog: stagger cards the first time they come into view
+const grid=$('#grid');
+if(!reduce&&grid.getBoundingClientRect().top>innerHeight){
+  grid.classList.add('await');
+  const gio=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;gio.disconnect();grid.querySelectorAll('.card').forEach((c,i)=>{c.classList.add('card-in');c.style.animationDelay=(i*70)+'ms';});grid.classList.remove('await');},{threshold:.05});
+  gio.observe(grid);
+}
+
+renderFilters();if(!grid.children.length)render();
+</script>
+</body>
+</html>

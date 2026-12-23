@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZANSHIN Techwear Store</title>
+  <meta name="description" content="ZANSHIN — японский урбан-техвир и стритвир. Коллекция SS—26.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@300;400;500;600&family=Noto+Serif+JP:wght@700;900&family=Unbounded:wght@500;700;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { ink: '#0a0a0a', blood: '#ff2a2a', ash: '#121212' },
+          fontFamily: {
+            display: ['Unbounded', 'sans-serif'],
+            sans: ['Manrope', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            jp: ['Noto Serif JP', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-ink text-white font-sans antialiased overflow-x-hidden is-loading">
+
+  <div class="grain" aria-hidden="true"></div>
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"><span>DRAG</span></div>
+
+  <!-- ============ PRELOADER: KATANA × APPLE ============ -->
+  <div id="preloader" aria-hidden="true">
+    <div class="pl-panel pl-a"></div>
+    <div class="pl-panel pl-b"></div>
+    <div id="pl-cut-line"></div>
+
+    <div id="pl-content" class="absolute inset-0">
+      <div class="pl-hud absolute top-6 left-6 md:top-8 md:left-10 font-mono text-[10px] tracking-[.3em] text-white/50 leading-6">
+        <div class="text-white">ZANSHIN<span class="text-blood"> ■ </span>SYS.V4</div>
+        <div>残心 — IAI PROTOCOL</div>
+      </div>
+      <div class="pl-hud absolute top-6 right-6 md:top-8 md:right-10 font-mono text-[10px] tracking-[.3em] text-white/50 text-right leading-6">
+        <div>SS—26 / DROP 004</div>
+        <div id="pl-status" class="text-blood">INITIALIZING…</div>
+      </div>
+
+      <div id="pl-stage" class="absolute inset-0 flex items-center justify-center">
+        <svg id="pl-svg" viewBox="0 0 600 600" overflow="visible">
+          <defs>
+            <radialGradient id="appleGrad" cx="38%" cy="34%" r="72%">
+              <stop offset="0" stop-color="#ff6a6a"/>
+              <stop offset=".45" stop-color="#ff2a2a"/>
+              <stop offset="1" stop-color="#4a0000"/>
+            </radialGradient>
+            <linearGradient id="bladeGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffffff"/>
+              <stop offset=".55" stop-color="#c9ced3"/>
+              <stop offset="1" stop-color="#6e7378"/>
+            </linearGradient>
+            <linearGradient id="trailGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+              <stop offset=".6" stop-color="#fff" stop-opacity=".22"/>
+              <stop offset="1" stop-color="#ff2a2a" stop-opacity=".35"/>
+            </linearGradient>
+            <clipPath id="clipTop"><polygon points="-200,-200 800,-200 800,80 -200,580"/></clipPath>
+            <clipPath id="clipBot"><polygon points="-200,580 800,80 800,800 -200,800"/></clipPath>
+            <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="3" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <g id="apple">
+              <path d="M300 236 C262 206 182 212 182 306 C182 392 240 444 270 444 C285 444 290 436 300 436 C310 436 315 444 330 444 C360 444 418 392 418 306 C418 212 338 206 300 236 Z" fill="url(#appleGrad)" stroke="#ff7070" stroke-width="1.2"/>
+              <ellipse cx="246" cy="292" rx="16" ry="34" fill="#fff" opacity=".2" transform="rotate(20 246 292)"/>
+              <path d="M300 238 Q296 205 312 184" stroke="#e8e8e8" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <path d="M308 206 Q342 172 372 188 Q340 216 308 206 Z" fill="#0a0a0a" stroke="#fff" stroke-width="1.5"/>
+            </g>
+          </defs>
+
+          <!-- HUD rings -->
+          <g class="pl-ring"><circle class="spin" cx="300" cy="330" r="175" fill="none" stroke="rgba(255,255,255,.18)" stroke-dasharray="2 6"/></g>
+          <g class="pl-ring"><circle class="spin-rev" cx="300" cy="330" r="208" fill="none" stroke="#ff2a2a" stroke-opacity=".55" stroke-dasharray="40 14 4 14"/></g>
+          <g class="pl-ring" id="pl-ticks"></g>
+          <g class="pl-ring" font-family="JetBrains Mono" font-size="10" fill="rgba(255,255,255,.5)" letter-spacing="2">
+            <path d="M300 100 V130 M300 530 V560 M70 330 H100 M500 330 H530" stroke="rgba(255,255,255,.4)"/>
+            <text x="70" y="120">TARGET // 林檎</text>
+            <text x="530" y="560" text-anchor="end">DIST 0.62M · Δ 0.00</text>
+          </g>
+          <g id="pl-cross" opacity="0" stroke="#ff2a2a" stroke-width="2" fill="none">
+            <path d="M170 200 h24 M170 200 v24 M430 200 h-24 M430 200 v24 M170 460 h24 M170 460 v-24 M430 460 h-24 M430 460 v-24"/>
+          </g>
+
+          <!-- slash trails -->
+          <path class="pl-trail pl-trail-wide" d="M341 -19 A310 310 0 0 0 480 499" pathLength="1"/>
+          <path class="pl-trail pl-trail-tip" d="M249 -111 A440 440 0 0 0 446 625" pathLength="1"/>
+
+          <!-- apple (two halves) -->
+          <g id="pl-apple">
+            <g id="halfBot"><use href="#apple" clip-path="url(#clipBot)"/><line class="pl-flesh" x1="186" y1="387" x2="414" y2="273"/></g>
+            <g id="halfTop"><use href="#apple" clip-path="url(#clipTop)"/><line class="pl-flesh" x1="186" y1="387" x2="414" y2="273"/></g>
+          </g>
+          <g id="pl-particles"></g>
+
+          <!-- katana -->
+          <g id="pl-katana">
+            <path d="M532 193.5 L532 206.5 Q336 214 150 205 L110 199 Q136 193 158 191 Q342 195 532 193.5 Z" fill="url(#bladeGrad)"/>
+            <path d="M522 203.5 Q336 210 160 201.5" stroke="#fff" stroke-opacity=".8" stroke-width="1" fill="none" stroke-dasharray="7 3 2 3"/>
+            <rect x="530" y="193" width="14" height="14" fill="#c9a24a"/>
+            <ellipse cx="548" cy="200" rx="6" ry="22" fill="#151515" stroke="#ff2a2a" stroke-width="1.5"/>
+            <rect x="554" y="192" width="112" height="16" rx="4" fill="#111" stroke="#3a3a3a"/>
+            <path d="M562 192 L572 208 M572 192 L562 208 M580 192 L590 208 M590 192 L580 208 M598 192 L608 208 M608 192 L598 208 M616 192 L626 208 M626 192 L616 208 M634 192 L644 208 M644 192 L634 208 M652 192 L662 208 M662 192 L652 208" stroke="#ff2a2a" stroke-width="1.4"/>
+            <rect x="664" y="193" width="9" height="14" rx="2" fill="#2a2a2a" stroke="#555"/>
+          </g>
+        </svg>
+      </div>
+
+      <div id="pl-title" class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+        <div class="pt-kanji font-jp font-black text-blood leading-none opacity-0 text-[30vw] md:text-[12rem]">残心</div>
+        <div class="font-display font-black text-2xl md:text-4xl mt-3 tracking-[.45em] pl-[.45em]">
+          <span class="pt-char">Z</span><span class="pt-char">A</span><span class="pt-char">N</span><span class="pt-char">S</span><span class="pt-char">H</span><span class="pt-char">I</span><span class="pt-char">N</span>
+        </div>
+        <div class="pt-char font-mono text-[10px] tracking-[.4em] text-white/50 mt-4">AWARENESS REMAINS</div>
+      </div>
+
+      <div class="pl-hud absolute bottom-8 left-6 right-6 md:left-10 md:right-10 flex items-end justify-between font-mono">
+        <div class="text-[10px] tracking-[.3em] text-white/40 leading-6">LOADING ASSETS<br>TOKYO · 35.6762°N</div>
+        <div class="font-display font-black text-5xl md:text-7xl leading-none"><span id="pl-count">000</span><span class="text-blood text-xl align-top">%</span></div>
+      </div>
+      <div class="pl-hud absolute bottom-0 inset-x-0 h-[2px] bg-white/10"><div id="pl-bar" class="h-full bg-blood origin-left"></div></div>
+    </div>
+
+    <div id="pl-flash"></div>
+    <button id="pl-skip" class="font-mono">SKIP INTRO →</button>
+  </div>
+
+  <!-- ============ NAV ============ -->
+  <header id="nav" class="fixed top-0 inset-x-0 z-50 transition-colors duration-500">
+    <div class="flex items-center justify-between px-5 md:px-10 h-20">
+      <a href="#top" class="flex items-center gap-3 whitespace-nowrap" aria-label="ZANSHIN — на главную">
+        <svg class="w-8 h-8" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <circle cx="20" cy="20" r="15" stroke="#fff" stroke-width="1.5"/>
+          <path d="M4 32 L36 8" stroke="#ff2a2a" stroke-width="2.5"/>
+        </svg>
+        <span class="font-display font-black tracking-[.2em] text-lg">ZANSHIN</span>
+        <span class="font-jp text-blood text-sm hidden lg:inline">残心</span>
+      </a>
+      <nav class="hidden md:flex gap-10 font-mono text-[11px] tracking-[.25em] uppercase">
+        <a href="#lookbook" class="nav-link"><i>01</i>Lookbook</a>
+        <a href="#catalog" class="nav-link"><i>02</i>Каталог</a>
+        <a href="#tech" class="nav-link"><i>03</i>Технологии</a>
+        <a href="#drop" class="nav-link"><i>04</i>Drop</a>
+      </nav>
+      <div class="flex items-center gap-5">
+        <div class="hidden lg:block font-mono text-[10px] tracking-[.25em] text-white/50">TYO <span class="tokyo-time text-white">--:--:--</span></div>
+        <button id="cart-btn" class="relative flex items-center gap-2 font-mono text-[11px] tracking-[.2em]" aria-label="Открыть корзину">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="hidden sm:inline">CART</span>
+          <span id="cart-count" class="cart-count">0</span>
+        </button>
+        <button id="menu-btn" class="md:hidden w-8 h-8 flex flex-col justify-center gap-[6px]" aria-label="Меню">
+          <span class="block h-px w-full bg-white"></span><span class="block h-px w-2/3 bg-blood ml-auto"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mmenu" class="fixed inset-0 z-[60] bg-ink/95 backdrop-blur-xl hidden flex-col justify-center px-8 gap-6">
+    <button id="mmenu-close" class="absolute top-6 right-6 font-mono text-xs tracking-[.3em]">CLOSE ✕</button>
+    <a href="#lookbook" class="mlink font-display font-black text-4xl">LOOKBOOK</a>
+    <a href="#catalog" class="mlink font-display font-black text-4xl">КАТАЛОГ</a>
+    <a href="#tech" class="mlink font-display font-black text-4xl">ТЕХНОЛОГИИ</a>
+    <a href="#drop" class="mlink font-display font-black text-4xl">DROP <span class="text-blood">005</span></a>
+  </div>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section id="top" class="hero relative h-[100svh] min-h-[640px] overflow-hidden">
+      <canvas id="hero-canvas" class="absolute inset-0 w-full h-full"></canvas>
+      <div class="hero-grid absolute inset-0 pointer-events-none"></div>
+      <div class="hero-slash absolute pointer-events-none"></div>
+
+      <div class="hero-fade absolute top-28 left-5 md:left-10 font-mono text-[10px] tracking-[.3em] text-white/45 leading-6 z-10">
+        <div>LAT 35.6595° N</div>
+        <div>LON 139.7005° E</div>
+        <div class="text-white/80">SHIBUYA-KU · TOKYO</div>
+      </div>
+
+      <div class="hero-kanji absolute right-4 md:right-10 top-28 md:top-1/2 md:-translate-y-1/2 flex gap-4 z-10 pointer-events-none">
+        <span class="vertical font-mono text-[10px] tracking-[.5em] text-white/40 hidden md:block">静かな心で、鋭く動け</span>
+        <span class="vertical font-jp font-black text-blood text-6xl md:text-8xl leading-none">残心</span>
+      </div>
+
+      <div class="relative z-10 h-full flex flex-col justify-end px-5 md:px-10 pb-10 md:pb-12">
+        <div class="hero-fade font-mono text-[11px] text-blood tracking-[.3em] mb-4">// SS—26 COLLECTION · DROP 004 · LIVE</div>
+        <h1 class="hero-title font-display font-black leading-[.82] tracking-tight text-[17vw] md:text-[13.5vw]" aria-label="ZANSHIN">
+          <span class="line" aria-hidden="true"><span class="char">Z</span><span class="char">A</span><span class="char">N</span><span class="char outline">S</span><span class="char">H</span><span class="char">I</span><span class="char">N</span></span>
+        </h1>
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mt-6 md:mt-8">
+          <p class="hero-fade max-w-md text-white/60 text-sm md:text-base leading-relaxed">
+            Урбан-техвир, выкованный в Токио. Одежда для тех, кто сохраняет осознанность
+            после удара — в мегаполисе, под дождём, в движении.
+          </p>
+          <div class="hero-fade flex flex-wrap gap-3">
+            <a href="#catalog" class="btn-primary" data-hover>Смотреть коллекцию <span>↘</span></a>
+            <a href="#lookbook" class="btn-ghost" data-hover>Lookbook</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-fade absolute bottom-10 right-5 md:right-10 hidden md:flex flex-col items-center gap-3 z-10 font-mono text-[10px] tracking-[.3em] text-white/40">
+        <span class="vertical">SCROLL</span>
+        <span class="scroll-line"></span>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee border-y border-white/10 py-5 overflow-hidden bg-ink relative z-10">
+      <div class="marquee-track font-display font-black text-3xl md:text-5xl tracking-tight whitespace-nowrap">
+        <span>STAY AWARE <i>残心</i> URBAN TECHWEAR <i>技術</i> DROP 004 <i>雨</i> TOKYO NIGHTS <i>夜</i>&nbsp;</span>
+        <span>STAY AWARE <i>残心</i> URBAN TECHWEAR <i>技術</i> DROP 004 <i>雨</i> TOKYO NIGHTS <i>夜</i>&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- ============ LOOKBOOK SLIDER ============ -->
+    <section id="lookbook" class="relative py-24 md:py-36">
+      <div class="px-5 md:px-10 flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14">
+        <div>
+          <div class="font-mono text-[11px] tracking-[.3em] text-blood mb-5">01 — LOOKBOOK / 見本帳</div>
+          <h2 class="split font-display font-black text-5xl md:text-8xl leading-[.9]">NIGHT<br><span class="text-outline">PATROL</span></h2>
+        </div>
+        <div class="flex flex-col gap-6 md:items-end" data-reveal>
+          <p class="max-w-sm text-white/55 text-sm leading-relaxed md:text-right">Шесть образов, снятых между 00:00 и 05:00 в районах Токио. Тяните карточки или используйте стрелки.</p>
+          <div class="flex items-center gap-6">
+            <div class="font-mono text-xs tracking-[.2em]"><span id="look-current" class="text-white">01</span><span class="text-white/30"> / <span id="look-total">06</span></span></div>
+            <div class="flex gap-2">
+              <button id="look-prev" class="arrow-btn" aria-label="Предыдущий образ" data-hover>←</button>
+              <button id="look-next" class="arrow-btn" aria-label="Следующий образ" data-hover>→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="look-viewport" class="look-viewport pl-5 md:pl-10" data-cursor="drag">
+        <div id="look-track" class="look-track flex gap-5 md:gap-6 pr-5 md:pr-10"></div>
+      </div>
+
+      <div class="px-5 md:px-10 mt-10 flex items-center gap-6">
+        <div class="relative flex-1 h-px bg-white/10"><div id="look-progress" class="absolute left-0 top-0 h-px bg-blood w-0"></div></div>
+        <span class="font-mono text-[10px] tracking-[.3em] text-white/40">DRAG ⟷</span>
+      </div>
+    </section>
+
+    <!-- ============ CATALOG ============ -->
+    <section id="catalog" class="relative py-24 md:py-36 border-t border-white/10">
+      <div class="px-5 md:px-10 flex flex-col lg:flex-row lg:items-end justify-between gap-10 mb-14">
+        <div>
+          <div class="font-mono text-[11px] tracking-[.3em] text-blood mb-5">02 — CATALOG / 目録</div>
+          <h2 class="split font-display font-black text-5xl md:text-8xl leading-[.9]">ARMORY</h2>
+        </div>
+        <div class="flex flex-wrap gap-2" id="filters" data-reveal>
+          <button class="filter active" data-filter="all">Все <sup>08</sup></button>
+          <button class="filter" data-filter="outerwear">Верхняя одежда <sup>03</sup></button>
+          <button class="filter" data-filter="tops">Топы <sup>02</sup></button>
+          <button class="filter" data-filter="bottoms">Брюки <sup>02</sup></button>
+          <button class="filter" data-filter="gear">Аксессуары <sup>01</sup></button>
+        </div>
+      </div>
+      <div id="product-grid" class="px-5 md:px-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-12"></div>
+    </section>
+
+    <!-- ============ TECH ============ -->
+    <section id="tech" class="relative py-24 md:py-36 border-t border-white/10 overflow-hidden">
+      <div class="px-5 md:px-10 grid lg:grid-cols-2 gap-16 items-center">
+        <div class="relative">
+          <div class="font-mono text-[11px] tracking-[.3em] text-blood mb-5">03 — ENGINEERING / 技術</div>
+          <h2 class="split font-display font-black text-5xl md:text-7xl leading-[.9] mb-10">BUILT FOR<br><span class="text-outline">THE CITY</span></h2>
+          <div id="tech-schematic" class="tech-schematic corners relative aspect-square max-w-[560px]">
+            <div class="look-grid"></div>
+            <div class="absolute inset-0 flex items-center justify-center p-10" id="tech-garment"></div>
+            <div class="absolute top-4 left-4 font-mono text-[10px] tracking-[.25em] text-white/40">SCHEMATIC — KAGE / 影</div>
+            <div class="absolute bottom-4 right-4 font-mono text-[10px] tracking-[.25em] text-blood">REV.04</div>
+            <div class="tech-scan"></div>
+          </div>
+        </div>
+        <div>
+          <div class="grid sm:grid-cols-2 gap-px bg-white/10 border border-white/10">
+            <div class="feature" data-reveal>
+              <span class="feature-n">01</span>
+              <h3>3L Мембрана</h3>
+              <p>Трёхслойная ткань: 20 000 мм водостойкости и 20 000 г/м² паропроницаемости. Ливень снаружи, сухость внутри.</p>
+            </div>
+            <div class="feature" data-reveal>
+              <span class="feature-n">02</span>
+              <h3>Модульность</h3>
+              <p>Отстёгиваемые капюшоны, MOLLE-стропы и магнитные фастексы. Собирайте экипировку под свой маршрут.</p>
+            </div>
+            <div class="feature" data-reveal>
+              <span class="feature-n">03</span>
+              <h3>Urban Stealth</h3>
+              <p>Матовые ткани без бликов и рефлективные вставки, которые проявляются только в свете фар.</p>
+            </div>
+            <div class="feature" data-reveal>
+              <span class="feature-n">04</span>
+              <h3>Кинематический крой</h3>
+              <p>Анатомические вытачки на локтях и коленях. Полная свобода движения — от велосипеда до паркура.</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 mt-10 gap-6">
+            <div data-reveal><div class="font-display font-black text-3xl md:text-5xl"><span data-count="20">0</span><span class="text-blood">K</span></div><div class="stat-label">мм водостойкость</div></div>
+            <div data-reveal><div class="font-display font-black text-3xl md:text-5xl"><span data-count="100">0</span><span class="text-blood">%</span></div><div class="stat-label">проклеенные швы</div></div>
+            <div data-reveal><div class="font-display font-black text-3xl md:text-5xl"><span data-count="12">0</span></div><div class="stat-label">функциональных карманов</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DROP / NEWSLETTER ============ -->
+    <section id="drop" class="relative py-24 md:py-36 border-t border-white/10 overflow-hidden">
+      <div class="drop-kanji font-jp font-black absolute -right-10 top-1/2 -translate-y-1/2 pointer-events-none select-none">次</div>
+      <div class="relative px-5 md:px-10 max-w-6xl">
+        <div class="font-mono text-[11px] tracking-[.3em] text-blood mb-5">04 — NEXT DROP / 次回</div>
+        <h2 class="split font-display font-black text-5xl md:text-8xl leading-[.9]">DROP <span class="text-blood">005</span></h2>
+        <p class="text-white/55 mt-6 max-w-lg text-sm md:text-base" data-reveal>Лимитированная капсула «BLACK RAIN». 200 единиц по всему миру. Подпишитесь, чтобы получить ранний доступ за 24 часа до старта.</p>
+
+        <div id="countdown" class="flex gap-3 md:gap-5 mt-12" data-reveal>
+          <div class="cd-box"><span data-cd="d">00</span><small>ДНЕЙ</small></div>
+          <div class="cd-box"><span data-cd="h">00</span><small>ЧАСОВ</small></div>
+          <div class="cd-box"><span data-cd="m">00</span><small>МИНУТ</small></div>
+          <div class="cd-box cd-red"><span data-cd="s">00</span><small>СЕКУНД</small></div>
+        </div>
+
+        <form id="newsletter" class="mt-12 flex flex-col sm:flex-row max-w-xl border border-white/15" data-reveal>
+          <label for="email" class="sr-only">Email</label>
+          <input id="email" type="email" required placeholder="your@email.com" class="flex-1 bg-transparent px-5 py-4 font-mono text-sm outline-none placeholder:text-white/30 focus:bg-white/[.03]">
+          <button class="btn-primary !clip-none justify-center" data-hover>Ранний доступ <span>→</span></button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="relative border-t border-white/10 pt-20 pb-8 px-5 md:px-10 overflow-hidden">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-10 mb-20 text-sm">
+      <div class="col-span-2 md:col-span-1">
+        <div class="font-display font-black tracking-[.2em] text-lg">ZANSHIN <span class="font-jp text-blood">残心</span></div>
+        <p class="text-white/45 mt-4 max-w-xs leading-relaxed">Состояние готовности, остающееся после завершения действия. Мы шьём одежду с тем же принципом.</p>
+      </div>
+      <div>
+        <div class="footer-h">Магазин</div>
+        <ul class="footer-list"><li><a href="#catalog">Новинки</a></li><li><a href="#catalog">Верхняя одежда</a></li><li><a href="#catalog">Брюки</a></li><li><a href="#catalog">Аксессуары</a></li></ul>
+      </div>
+      <div>
+        <div class="footer-h">Помощь</div>
+        <ul class="footer-list"><li><a href="#">Доставка</a></li><li><a href="#">Возврат</a></li><li><a href="#">Таблица размеров</a></li><li><a href="#">Уход за мембраной</a></li></ul>
+      </div>
+      <div>
+        <div class="footer-h">Сеть</div>
+        <ul class="footer-list"><li><a href="#">Instagram</a></li><li><a href="#">Telegram</a></li><li><a href="#">YouTube</a></li><li><a href="#">Discord</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-giant font-display font-black leading-none select-none" aria-hidden="true">ZANSHIN</div>
+    <div class="flex flex-col md:flex-row justify-between gap-3 mt-6 font-mono text-[10px] tracking-[.25em] text-white/35">
+      <span>© 2026 ZANSHIN 残心 — ALL RIGHTS RESERVED</span>
+      <span>PHOTO: <a href="https://unsplash.com" target="_blank" rel="noopener" class="hover:text-blood">UNSPLASH</a></span>
+      <span>DESIGNED IN TOKYO · <span class="tokyo-time">--:--:--</span> JST</span>
+    </div>
+  </footer>
+
+  <!-- ============ CART DRAWER ============ -->
+  <div id="cart-overlay" class="fixed inset-0 z-[70] bg-black/70 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-500"></div>
+  <aside id="cart" class="fixed top-0 right-0 bottom-0 z-[80] w-full max-w-md bg-ash border-l border-white/10 flex flex-col" aria-label="Корзина">
+    <div class="flex items-center justify-between px-6 h-20 border-b border-white/10">
+      <div class="font-display font-black tracking-[.15em]">CART <span class="font-jp text-blood text-sm ml-1">籠</span></div>
+      <button id="cart-close" class="font-mono text-[11px] tracking-[.25em] text-white/60 hover:text-blood">CLOSE ✕</button>
+    </div>
+    <div id="cart-items" class="flex-1 overflow-y-auto px-6 py-4"></div>
+    <div class="border-t border-white/10 p-6">
+      <div class="flex justify-between font-mono text-xs tracking-[.2em] text-white/50 mb-2"><span>ДОСТАВКА</span><span>БЕСПЛАТНО</span></div>
+      <div class="flex justify-between items-end mb-6"><span class="font-mono text-xs tracking-[.2em]">ИТОГО</span><span id="cart-total" class="font-display font-black text-2xl">¥0</span></div>
+      <button id="checkout" class="btn-primary w-full justify-center" data-hover>Оформить заказ <span>→</span></button>
+    </div>
+  </aside>
+
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 md:left-10 md:translate-x-0 z-[90] opacity-0 pointer-events-none">
+    <div class="flex items-center gap-3 bg-white text-ink px-5 py-3 font-mono text-[11px] tracking-[.12em]">
+      <span class="w-2 h-2 bg-blood"></span><span id="toast-msg"></span>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
