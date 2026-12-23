@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>C1OUDY — веб-дизайн, разработка и вайб-кодинг</title>
-<meta name="description" content="Портфолио веб-дизайнера: дизайн сайтов, development, мобильные версии и запуск. Год в веб-дизайне и вайб-кодинге.">
+<meta name="description" content="Портфолио веб-дизайнера: дизайн сайтов, development, мобильные версии и запуск. 3 года в веб-дизайне и вайб-кодинге, 58 сайтов.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+Display:ital,wdth,wght@1,62.5..100,300..600&display=swap" rel="stylesheet">
@@ -382,7 +382,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <span class="disc">Листайте дальше ↓</span>
     </div>
   </div>
-  <div class="hero-meta mono"><span>Дизайн / Разработка / Вайб-кодинг</span><span>2025 — 2026</span></div>
+  <div class="hero-meta mono"><span>Дизайн / Разработка / Вайб-кодинг</span><span>3 года · 58 сайтов</span></div>
 </header>
 
 <div class="marquee" data-theme="navy" aria-hidden="true">
@@ -479,11 +479,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <button class="btn play" id="playBtn">Смотреть видео <i>▶</i></button>
     </div>
     <div class="about-txt rv">
-      <p>Я <b>веб-дизайнер</b> и уже <b>год занимаюсь веб-дизайном и вайб-кодингом</b>. Придумываю, как сайт должен выглядеть и ощущаться, — и сам довожу его до рабочего состояния.</p>
+      <p>Я <b>веб-дизайнер</b> и уже <b>3 года занимаюсь веб-дизайном и вайб-кодингом</b>: за это время 58 сайтов. Придумываю, как сайт должен выглядеть и ощущаться, — и сам довожу его до рабочего состояния.</p>
       <p>Делаю <b>дизайн сайтов</b> и <b>development</b>: фронтенд, бэкенд, базы данных и Telegram-боты, адаптацию под телефоны и запуск. А ещё — промо-ролики и AI-видео для брендов.</p>
       <div class="stats">
-        <div><b>1</b><span>год в дизайне<br>и вайб-кодинге</span></div>
-        <div><b>5+</b><span>сайтов<br>с нуля</span></div>
+        <div><b>3</b><span>года в дизайне<br>и вайб-кодинге</span></div>
+        <div><b>58</b><span>сайтов<br>с нуля</span></div>
         <div><b>4</b><span>направления:<br>от идеи до запуска</span></div>
       </div>
       <div class="chips"><span>Веб-дизайн</span><span>Development</span><span>Вайб-кодинг</span><span>UI / UX</span><span>Motion</span><span>Node.js</span><span>PostgreSQL</span><span>Telegram-боты</span><span>AI-видео</span></div>
@@ -623,7 +623,7 @@ $("#panels").innerHTML = SERVICES.map((s,i)=>`
   </article>`).join("");
 
 /* ============ works ============ */
-$("#wCount").textContent = `${WORKS.length} проектов · 2025 — 2026`;
+$("#wCount").textContent = `${WORKS.length} из 58 сайтов`;
 $("#wTot").textContent = pad2(WORKS.length);
 $("#wlist").innerHTML = WORKS.map((w,i)=>`<li data-i="${i}"><button type="button"><span class="n">${pad2(i+1)}</span><i class="dot"></i><span class="t">${w.title}</span><span class="c">${w.cat}</span><span class="y">${w.year}</span></button></li>`).join("");
 $("#posters").innerHTML = WORKS.map((w,i)=>`<div class="poster ${w.img?'':'mono-cover'}" data-i="${i}" style="--bg:${w.bg};--fg:${w.fg}">
